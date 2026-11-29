@@ -145,7 +145,7 @@ export const metadata = {
 
   // Verification (fill in later)
   verification: {
-    // google: 'your-google-site-verification-token',
+     google: 'nXy7yvbImnVtcKJ4yFKy4rURRqlpS45x2XSoLBhikQ',
   },
 
   // Misc
@@ -186,7 +186,7 @@ export default function RootLayout({ children }) {
     '@type': 'Person',
     name: 'Jan Peiro',
     url: SITE_URL,
-    jobTitle: 'Creative Developer',
+    jobTitle: 'Creative Technologist',
     description:
       'Creative Developer and Designer specializing in interactive web experiences, 3D animation, and motion design.',
     knowsAbout: [
@@ -200,9 +200,10 @@ export default function RootLayout({ children }) {
     ],
     sameAs: [
       // Add your real profile URLs here — LinkedIn, GitHub, Instagram, etc.
-      // 'https://github.com/yourhandle',
-      // 'https://www.linkedin.com/in/yourhandle',
-      // 'https://twitter.com/janpeiro',
+       'https://github.com/JOPL11',
+       'https://peiro.digital',
+       'https://www.peiro.digital',
+       'https://janpeiro.vercel.app',
     ],
   };
 

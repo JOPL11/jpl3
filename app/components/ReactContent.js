@@ -30,7 +30,7 @@ export default function ReactContent() {
     <>
     <div className={`${styles.content} ${styles.modalColumn}`}>
                <h2 style={{fontWeight: '600', fontSize: '2.35rem'}}>
-              <AnimatedText ref={workHeadingRef}>React</AnimatedText>
+              <AnimatedText ref={workHeadingRef}>Development</AnimatedText>
             </h2>
                
                 <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem'}}>Web work. Design, build, ship.</div>
@@ -44,7 +44,7 @@ export default function ReactContent() {
                   title="Mamdouh Law"
                   image="/images/law.jpg"
                   alt="Mamdouh Law"
-                  link="https://law-mamdouh.vercel.app/"
+                  link="https://mamdouh-law.vercel.app/"
                   textPosition="bottom"
                   text={`
                   <br />
@@ -68,43 +68,7 @@ export default function ReactContent() {
                   <p><strong>Tools:</strong><AnimatedText ref={bytes101TextRef} type="project"> Next.js, Typescript</AnimatedText></p>
 
                 </ProjectCard>
-
-            {/*       <ProjectCard 
-                 onMoreClick={() => {
-                  console.log('RoadRich More button clicked, triggering animation');
-                  roadrichTextRef.current?.animate();
-                }}
-                  title="RoadRich App"
-                  image="/images/corp/rr4.jpg"
-                  alt="RoadRich App"
-                  link="https://roadrich.vercel.app/"
-                  textPosition="bottom"
-                  text={`<b>Proof of Concept Demo</b>
-                  <br />
-                  <br />
-                  Share locations of cool Sperrmüll you encounter on the streets of Berlin. Maybe you don't want it. Maybe someone else will.`}
-                  client={{
-                    name: "RoadRich |",
-                    logo: "/images/rrlogolongwhite.svg",
-                    //website: "#"
-                  }}
-                  logoWidth={250}
-                  logoHeight={40}
-                  logoStyle={{
-                    height: '20px',
-                    width: 'auto',   
-                    maxWidth: '100%'
-                  }}
-                >
-                  <p><strong>Target Audience:</strong> Sperrmüll Hunters</p>
-                  <p><strong>Project Type:</strong> Neighborhood clean-up App</p>
-                  <p><strong>Role:</strong> Design & Development</p>
-                  <p><strong>Tools:</strong><AnimatedText ref={bytes101TextRef} type="project"> Next.js, Typescript, Tailwind, Supabase, Openstreetmap</AnimatedText></p>
-                  <p><strong>Features:</strong> Photo capture / compression. Geolocation. Supabase. Openstreetmap.</p>
-                  <p><strong>Goal:</strong> Make something fun, easy to use and secure in compliance with GDPR.</p>
-                </ProjectCard>
-            About section End
-              <ProjectCard 
+                 <ProjectCard 
                 onMoreClick={() => {
                     console.log('airbus2 More button clicked, triggering animation');
                     airbus2TextRef.current?.animate();
@@ -173,7 +137,7 @@ export default function ReactContent() {
                   client={{
                     name: "SMMD Team |",
                     logo: "/images/agencies/SMMD_wide.png",
-                    website: "https://www.smmd.team"
+                   // website: "https://www.smmd.team"
                   }}
                   logoWidth={300}
                   logoHeight={50}
@@ -208,6 +172,43 @@ export default function ReactContent() {
                   <p><strong>Role:</strong> Lead Designer, Lead Dev</p>
                   <p><strong>Duration:</strong> 3 months and years of updates</p>
                 </ProjectCard>
+
+            {/*       <ProjectCard 
+                 onMoreClick={() => {
+                  console.log('RoadRich More button clicked, triggering animation');
+                  roadrichTextRef.current?.animate();
+                }}
+                  title="RoadRich App"
+                  image="/images/corp/rr4.jpg"
+                  alt="RoadRich App"
+                  link="https://roadrich.vercel.app/"
+                  textPosition="bottom"
+                  text={`<b>Proof of Concept Demo</b>
+                  <br />
+                  <br />
+                  Share locations of cool Sperrmüll you encounter on the streets of Berlin. Maybe you don't want it. Maybe someone else will.`}
+                  client={{
+                    name: "RoadRich |",
+                    logo: "/images/rrlogolongwhite.svg",
+                    //website: "#"
+                  }}
+                  logoWidth={250}
+                  logoHeight={40}
+                  logoStyle={{
+                    height: '20px',
+                    width: 'auto',   
+                    maxWidth: '100%'
+                  }}
+                >
+                  <p><strong>Target Audience:</strong> Sperrmüll Hunters</p>
+                  <p><strong>Project Type:</strong> Neighborhood clean-up App</p>
+                  <p><strong>Role:</strong> Design & Development</p>
+                  <p><strong>Tools:</strong><AnimatedText ref={bytes101TextRef} type="project"> Next.js, Typescript, Tailwind, Supabase, Openstreetmap</AnimatedText></p>
+                  <p><strong>Features:</strong> Photo capture / compression. Geolocation. Supabase. Openstreetmap.</p>
+                  <p><strong>Goal:</strong> Make something fun, easy to use and secure in compliance with GDPR.</p>
+                </ProjectCard>
+            About section End
+             
 
               <ProjectCard 
                  onMoreClick={() => {
