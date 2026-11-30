@@ -10,13 +10,22 @@
   --carousel-offset-x: -4rem;
   --carousel-offset-y: 0px;
 
+  --carousel-max: 1100px;       /* max width; also used to work out the room to move in */
+
   position: relative;
-  left: var(--carousel-offset-x);   /* nudge off-centre (doesn't affect inner layout) */
+  /* Nudge off-centre, but never further than the free space beside the container.
+     free = (parent width - container width) / 2, which is 0 when the container fills
+     the parent (narrow windows), so the offset shrinks to nothing instead of clipping. */
+  left: clamp(
+    min(0px, calc((var(--carousel-max) - 100%) / 2)),
+    var(--carousel-offset-x),
+    max(0px, calc((100% - var(--carousel-max)) / 2))
+  );
   top: var(--carousel-offset-y);
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1100px;
+  max-width: var(--carousel-max);
   margin: 0 auto;                 /* centered in the modal, then nudged by the offsets */
 
   /* The modal's scroll content has no definite height, so size the carousel from
@@ -33,6 +42,7 @@
 
 /* CityLink modal: larger carousel (class comes from modalClassName, so it's global) */
 :global(.citylinkModal) .carouselContainer {
+  --carousel-max: 98vw;
   max-width: 98vw;
   height: 95vh;
   max-height: 95vh;
@@ -175,6 +185,7 @@
   gap: 1.5rem;
   padding: 1rem 0 0.25rem;
 }
+
 .navButton {
   display: flex;
   align-items: center;
@@ -185,28 +196,27 @@
   margin: 0;
   color: var(--carousel-fg);
   background: transparent;
-  border: none;                     /* was a 1px circle outline */
-  outline: none;
-  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
   cursor: pointer;
   text-shadow: none;
-  font-size: 2rem;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .navButton:hover {
-  background: transparent;
-  color: var(--carousel-accent);    /* the arrow itself lights up instead of a border */
-  transform: scale(1.12);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--carousel-accent);
+  color: #fff;
+  transform: scale(1.08);
 }
 
 .navButton:active { transform: scale(0.95); }
 
-.navButton:focus,
-.navButton:focus-visible {
-  outline: none;                    /* no ring, on click or keyboard focus */
+.navButton:focus-visible,
+.paginationDot:focus-visible {
+  outline: 1px solid var(--carousel-accent);
+  outline-offset: 3px;
 }
 
 .pagination {
