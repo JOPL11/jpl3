@@ -75,6 +75,7 @@ export default function ProjectCard({
         <div className="modal-content-wrapper" key={title}>
           <ModalWrapper isDesktop={true}>
             <DesktopCarousel 
+            offsetX="-7rem" offsetY="0rem"
               title={title}
               description={modalContent.description}
               images={modalContent.images || []}

@@ -121,7 +121,7 @@ export default function ReactContent() {
                     ]
                   }}>
                   
-                  <p><strong>Target Audience:</strong> Visitors at Airbus Group Ottobrunn Showroom</p>
+                  <p><strong>Target Audience:</strong> Visitors of the Airbus Group Berlin Showroom</p>
                   <p><strong>Project Type:</strong><AnimatedText ref={airbusTextRef} type="project"> Touchtable Project</AnimatedText></p>
                   <p><strong>Role:</strong> Lead Designer, Lead Dev</p>
                   <p><strong>Active:</strong> 2015 - present</p>
@@ -170,10 +170,9 @@ export default function ReactContent() {
                   }}
                 >
                   <p>A physically interactive showcase of Airbus technology explained on interactive touchscreens</p>
-                  <p><strong>Target Audience:</strong> Visitors at Airbus Group Ottobrunn Showroom</p>
+                  <p><strong>Target Audience:</strong> Visitors at Airbus Groups Ottobrunn Showroom</p>
                   <p><strong>Project Type:</strong><AnimatedText ref={airbusTextRef} type="project"> RFID Driven Interactive Experience</AnimatedText></p>
                   <p><strong>Role:</strong> Lead Designer, Lead Dev</p>
-                  <p><strong>Duration:</strong> 3 months and years of updates</p>
                 </ProjectCard>
 
 

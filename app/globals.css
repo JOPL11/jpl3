@@ -290,6 +290,10 @@ h2 {
   text-shadow: none;
 }
 
+.reactModal [class*="carouselContainer"] {
+  --carousel-offset-x: -8rem;
+}
+
 .reactModal [class*="clientInfo"] span {
   color: #ff7c01;                /* the "Client:" label */
 }
