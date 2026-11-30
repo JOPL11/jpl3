@@ -33,7 +33,7 @@ export default function ReactContent() {
               <AnimatedText ref={workHeadingRef}>Dev</AnimatedText>
             </h2>
                
-                <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem', color: '#ffffff'}}>Web work. Design, build, ship.</div>
+                <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem', color: '#ff7c01'}}>Web work. Design, build, ship.</div>
                <div className={styles.divider3}></div>
               <div className={styles.projectsGrid} role="grid" aria-label="Projects"> {/*  */}
     <ProjectCard 
@@ -127,6 +127,55 @@ export default function ReactContent() {
                   <p><strong>Active:</strong> 2015 - present</p>
 
                 </ProjectCard>
+
+                  <ProjectCard 
+                  onMoreClick={() => {
+                    console.log('Airbus1 More button clicked, triggering animation');
+                    airbusTextRef.current?.animate();
+                  }}
+                  title="Airbus Munich Interface"
+                  image="/images/corp/airbus.jpg"
+                 // image="/images/JPL3Poster_AB2.jpg"
+                  alt="Ottobrunn Showroom Expo piece"
+                  client={{
+                    name: "SMMD Team |",
+                    logo: "/images/agencies/SMMD_wide.png",
+                    website: "https://www.smmd.team"
+                  }}
+                  logoWidth={300}
+                  logoHeight={50}
+                  logoStyle={{
+                    height: '20px', 
+                    width: 'auto',   
+                    maxWidth: '100%'
+                  }}
+                  text={"A physically interactive catalogue of Airbus technology made for the Ottobrunn showroom. Situated at Airbus Group&apos;s Munich offices."}
+                  modalContent={{
+                    description: `15 Chapters 
+                    <br/><br/>RFID Powered Touchscreen Interface 
+                    <br/><br/>Animated interactive 3D Models & 2D UI menu system & content.
+                    <br/><br/>A visitor would walk over to a wall mounted collection of plexiglass cubes which each contained a piece of Airbus tech, 
+                     take one cube and place it on a recepticle, which read an RFID chip and opened a touchscreen interface on a 75" monitor explaining the
+                     tech inside the cube.
+                    <br/><br/>
+                     Each tech was symbolized by a 3D model modeled after it, in the form of a symbolic kernel of the tech - a technocule , not a molecule -
+                     and explained using text, images & video.`,
+                    images: [
+                      { src: "/images/airbus_ottobrunn/bgbg.jpg", alt: "Project Screenshot 1" },
+                      { src: "/images/airbus_ottobrunn/posterC.jpg", alt: "Project Screenshot 2" },
+                      { src: "/images/airbus_ottobrunn/airbus_14B.jpg", alt: "Project Screenshot 3" },
+                      { src: "/images/airbus_ottobrunn/airbus_18B.jpg", alt: "Project Screenshot 4" },
+                      { src: "/images/airbus_ottobrunn/airbus_21B.jpg", alt: "Project Screenshot 5" },
+                    ]
+                  }}
+                >
+                  <p>A physically interactive showcase of Airbus technology explained on interactive touchscreens</p>
+                  <p><strong>Target Audience:</strong> Visitors at Airbus Group Ottobrunn Showroom</p>
+                  <p><strong>Project Type:</strong><AnimatedText ref={airbusTextRef} type="project"> RFID Driven Interactive Experience</AnimatedText></p>
+                  <p><strong>Role:</strong> Lead Designer, Lead Dev</p>
+                  <p><strong>Duration:</strong> 3 months and years of updates</p>
+                </ProjectCard>
+
 
             {/*       <ProjectCard 
                  onMoreClick={() => {
