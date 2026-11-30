@@ -240,7 +240,7 @@ h2 {
 /* React: grey */
 .reactModal {
   --modal-hint: #fff;
-  --modal-bg: linear-gradient(180deg, #646464 10%, #2b2b2b 70%);
+  --modal-bg: linear-gradient(180deg, #3f3f3f 10%, #2b2b2b 70%);
   --modal-fg: #cacaca;
   --modal-glow: rgba(59, 59, 59, 0.35);
   --modal-heading: #cfcfcf;
@@ -258,6 +258,8 @@ h2 {
   color: #000000;
   text-shadow: none;
 }
+
+
 
 .reactModal .scrollableContent h2 {
   font-size: clamp(2rem, 6vw, 3rem);
@@ -279,10 +281,22 @@ h2 {
   background: #ffffff;
 }
 
+.reactModal [class*="clientInfo"],
+.reactModal [class*="clientInfo"] span,
+.reactModal [class*="clientInfo"] strong,
 .reactModal [class*="additionalText"],
 .reactModal [class*="additionalText"] b {
   color: #f8f8f8;
   text-shadow: none;
+}
+
+.reactModal [class*="clientInfo"] span {
+  color: #ff7c01;                /* the "Client:" label */
+}
+
+.reactModal [class*="divider3"] {
+  background-color: #f8f8f8;   /* your color */
+  opacity: 0.3;                /* the module sets 0.3; change or remove as needed */
 }
 /* React: teal/ocean */
 .playgroundModal {

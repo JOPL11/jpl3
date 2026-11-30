@@ -483,16 +483,16 @@ useEffect(() => {
                       e.preventDefault();
                       setIsMenuOpen(false); // Close the menu first
                       
-                      // Wait for the next tick to ensure the menu is closed
+                     // Wait for the next tick to ensure the menu is closed
                       await new Promise(resolve => setTimeout(resolve, 0));
                       scrollToSection(e, item.toLowerCase());
-                    //  const element = document.getElementById(item.toLowerCase());
+                     // const element = document.getElementById(item.toLowerCase());
                      // if (element) {
                      //   const yOffset = 50; // Match this with your scroll-margin-top or header height
                      //   const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
                      //   window.scrollTo({ top: y, behavior: 'smooth' });
                      // setIsMenuOpen(false);
-                   // }
+                     // }
                   }}
                 >
                   {item}
@@ -557,7 +557,7 @@ useEffect(() => {
                   className={`${styles.navLink} ${activeSection === 'react' ? styles.active : ''}`}
                   onClick={(e) => scrollToSection(e, 'react')}
                 >
-                  React
+                  Dev
                 </a>
                      <a 
                   href="#Playground" 

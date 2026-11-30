@@ -12,8 +12,10 @@ export default function ProjectModal({ title, description, images = [], videos =
 
   useEffect(() => {
     // Focus the heading when the modal opens
+    // preventScroll: focusing used to scroll the (still off-screen) panel into
+    // view, which displaced the whole overlay for a frame.
     if (headingRef.current) {
-      headingRef.current.focus();
+      headingRef.current.focus({ preventScroll: true });
     }
   }, []); // Empty dependency array means this runs once on mount
 

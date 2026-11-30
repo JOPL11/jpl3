@@ -36,6 +36,9 @@
   padding-bottom: 0;
 }
 
+.modalDescription {
+  color: var(--modal-fg, #a2feff);
+}
 .modalContent {
   background: var(--modal-bg, linear-gradient(180deg, #0f172a 10%, #070a13 70%));
   border-radius: 0px;
@@ -187,10 +190,10 @@
 }
 
 .projectModal h2 {
-  color: #00f0ff;
+  color: var(--modal-heading, #131313);
   margin: 0;
   font-size: 2rem;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  text-shadow: 0 0 10px rgba(24, 24, 24, 0.5);
   position: relative;
   display: inline-block;
 }
@@ -566,4 +569,10 @@
 
 @media (max-width: 768px) {
   .standingHeader { padding: 0 1rem; }
+}
+
+/* A panel that was covered by a stacked panel already played its slide-up.
+   Without this, it would slide up again when you close back to it. */
+.modalContent.noIntro:not(.closing) {
+  animation: none;
 }

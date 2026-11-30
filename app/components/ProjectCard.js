@@ -47,6 +47,8 @@ export default function ProjectCard({
   const { openModal } = useModal();
   const [isDesktop, setIsDesktop] = useState(false);
 
+
+
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1651px)');
     const update = () => setIsDesktop(mq.matches);
@@ -54,6 +56,12 @@ export default function ProjectCard({
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
   }, []);
+
+    // Preload the carousel chunk so the first "View" doesn't slide in empty
+  const hasModal = !!modalContent;
+  useEffect(() => {
+    if (hasModal) import('./DesktopCarousel');
+  }, [hasModal]);
 
   const expanded = isDesktop || isExpanded;
 
@@ -84,7 +92,8 @@ export default function ProjectCard({
             />
           </ModalWrapper>
         </div>,
-        modalClassName
+        modalClassName,
+        { stack: true } 
       );
     }
   };

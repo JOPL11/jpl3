@@ -5,24 +5,30 @@ import { createContext, useContext, useState, useRef, useEffect } from 'react';
 const ModalContext = createContext();
 
 const SLIDE_MS = 1900;   // 0.3s delay + 1.6s fadeInSlideUp
-const CLOSE_MS = 1600;
+const CLOSE_MS = 1600;   // closing the whole modal system
+const POP_MS = 600;      // closing just the top layer of a stack
 
 export function ModalProvider({ children }) {
-  const [layer, setLayer] = useState(null);       // { key, contentKey, swap, content, className, header, path }
-  const [outgoing, setOutgoing] = useState(null); // previous layer, frozen underneath
+  // layers: [{ key, contentKey, swap, content, className, header, rail, pushed, closing }]
+  const [layers, setLayers] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
-  const layerRef = useRef(null);
+  const layersRef = useRef([]);
   const statusRef = useRef('closed'); // 'closed' | 'open' | 'closing'
   const keyRef = useRef(0);
   const contentKeyRef = useRef(0);
   const closeTimeoutRef = useRef(null);
-  const outgoingTimeoutRef = useRef(null);
+  const dropTimeoutRef = useRef(null);
 
   // URL sync (so Vercel Analytics sees modal opens as route changes)
-  const pushedRef = useRef(false);   // we added a history entry for the modal
+  const pushedRef = useRef(false);   // we added a history entry for the modal system
   const hasPathRef = useRef(false);  // URL currently reflects a modal path
+
+  const commit = (next) => {
+    layersRef.current = next;
+    setLayers(next);
+  };
 
   useEffect(() => {
     document.body.classList.toggle('modal-open', isOpen);
@@ -34,19 +40,27 @@ export function ModalProvider({ children }) {
     };
   }, [isOpen]);
 
+  /**
+   * openModal(content, className, options)
+   *   default            new section: slides over what's open, old panels dropped afterwards
+   *   { layer: false }   swap the top panel's content in place (LogoCard arrows / rail)
+   *   { stack: true }    push ON TOP: the layers below stay; closing returns to them
+   *   { header, rail, path, push }  as before
+   */
   const openModal = (
     content,
     className = '',
-    { layer: doLayer = true, header = null, path = null, push = true, rail = null } = {}
+    { layer: doLayer = true, stack = false, header = null, path = null, push = true, rail = null } = {}
   ) => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
     }
 
-    const prev = layerRef.current;
-    const contentKey = ++contentKeyRef.current;
+    const prev = layersRef.current;
+    const top = prev[prev.length - 1];
     const wasOpen = statusRef.current === 'open';
+    const contentKey = ++contentKeyRef.current;
 
     // ---- URL sync ----
     if (path && typeof window !== 'undefined') {
@@ -59,44 +73,62 @@ export function ModalProvider({ children }) {
       hasPathRef.current = true;
     }
 
-    // ---- Swap (LogoCard arrows): same panel, new content ----
-    if (!doLayer && prev && wasOpen) {
+    // ---- Swap: same panel, new content ----
+    if (!doLayer && !stack && top && wasOpen) {
       const next = {
-        key: prev.key,
+        ...top,
         contentKey,
         swap: true,
         content,
-        className: className || prev.className,
-        header: prev.header,
-        rail: rail ?? prev.rail,
+        className: className || top.className,
+        rail: rail ?? top.rail,
       };
-      layerRef.current = next;
-      setLayer(next);
+      commit([...prev.slice(0, -1), next]);
       return;
     }
 
-    // ---- Fresh open or section open: new panel, full slide-up ----
-    clearTimeout(outgoingTimeoutRef.current);
-    const next = { key: ++keyRef.current, contentKey, swap: false, content, className, header, rail };
+    const next = {
+      key: ++keyRef.current,
+      contentKey,
+      swap: false,
+      content,
+      className,
+      header,
+      rail,
+      pushed: stack && wasOpen,
+      closing: false,
+    };
 
-    if (prev && wasOpen) {
-      setOutgoing(prev);
-      outgoingTimeoutRef.current = setTimeout(() => setOutgoing(null), SLIDE_MS);
-    } else {
-      setOutgoing(null);
+    // ---- Fresh open ----
+    if (!wasOpen) {
+      clearTimeout(dropTimeoutRef.current);
+      commit([next]);
+      statusRef.current = 'open';
+      setIsClosing(false);
+      setIsOpen(true);
+      return;
     }
 
-    layerRef.current = next;
-    statusRef.current = 'open';
-    setLayer(next);
-    setIsClosing(false);
-    setIsOpen(true);
+    // ---- Stack: keep everything beneath ----
+    if (stack) {
+      commit([...prev, next]);
+      return;
+    }
+
+    // ---- New section: slide over, then drop the older panels ----
+    commit([...prev, next]);
+    clearTimeout(dropTimeoutRef.current);
+    dropTimeoutRef.current = setTimeout(() => {
+      commit(layersRef.current.filter((l) => l.key >= next.key));
+    }, SLIDE_MS);
   };
 
-  const closeModal = () => {
-    if (statusRef.current !== 'open') return; // guards ESC spam / double close
+  // Close the whole modal system
+  const closeAll = () => {
+    if (statusRef.current !== 'open') return;
     statusRef.current = 'closing';
     setIsClosing(true);
+    clearTimeout(dropTimeoutRef.current);
 
     // Restore the URL
     if (hasPathRef.current && typeof window !== 'undefined') {
@@ -111,24 +143,41 @@ export function ModalProvider({ children }) {
     }
 
     closeTimeoutRef.current = setTimeout(() => {
-      clearTimeout(outgoingTimeoutRef.current);
-      layerRef.current = null;
+      commit([]);
       statusRef.current = 'closed';
       setIsOpen(false);
       setIsClosing(false);
-      setLayer(null);
-      setOutgoing(null);
       closeTimeoutRef.current = null;
     }, CLOSE_MS);
   };
 
-  // Browser Back button closes the modal
+  // Close button / Esc / overlay click: pops a stacked layer first,
+  // closes everything only when the top panel isn't a stacked one.
+  const closeModal = () => {
+    if (statusRef.current !== 'open') return;
+
+    const ls = layersRef.current;
+    const top = ls[ls.length - 1];
+    if (!top || top.closing) return;
+
+    if (top.pushed) {
+      commit([...ls.slice(0, -1), { ...top, closing: true }]);
+      setTimeout(() => {
+        commit(layersRef.current.filter((l) => l.key !== top.key));
+      }, POP_MS);
+      return;
+    }
+
+    closeAll();
+  };
+
+  // Browser Back button closes the whole modal system
   useEffect(() => {
     const onPop = () => {
       if (statusRef.current === 'open' && pushedRef.current) {
         pushedRef.current = false;
         hasPathRef.current = false;
-        closeModal();   // URL was already restored by the browser
+        closeAll();   // URL was already restored by the browser
       }
     };
     window.addEventListener('popstate', onPop);
@@ -136,10 +185,8 @@ export function ModalProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const layers = layer ? (outgoing ? [outgoing, layer] : [layer]) : [];
-
   return (
-    <ModalContext.Provider value={{ openModal, closeModal }}>
+    <ModalContext.Provider value={{ openModal, closeModal, closeAll }}>
       {children}
       {isOpen && (
         <Modal isOpen={isOpen} isClosing={isClosing} onClose={closeModal} layers={layers} />

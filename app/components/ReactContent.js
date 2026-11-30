@@ -30,17 +30,17 @@ export default function ReactContent() {
     <>
     <div className={`${styles.content} ${styles.modalColumn}`}>
                <h2 style={{fontWeight: '600', fontSize: '2.35rem'}}>
-              <AnimatedText ref={workHeadingRef}>Development</AnimatedText>
+              <AnimatedText ref={workHeadingRef}>Dev</AnimatedText>
             </h2>
                
-                <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem'}}>Web work. Design, build, ship.</div>
+                <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem', color: '#ffffff'}}>Web work. Design, build, ship.</div>
                <div className={styles.divider3}></div>
               <div className={styles.projectsGrid} role="grid" aria-label="Projects"> {/*  */}
     <ProjectCard 
                  onMoreClick={() => {
                   console.log('Mamdouh Law More button clicked, triggering animation');
                   roadrichTextRef.current?.animate();
-                }}
+                }}  
                   title="Mamdouh Law"
                   image="/images/law.jpg"
                   alt="Mamdouh Law"
@@ -62,13 +62,108 @@ export default function ReactContent() {
                     maxWidth: '100%'
                   }}
                 >
-                  <p><strong>Target Audience:</strong> People seeking counsel</p>
+                  <p><strong>Target Audience:</strong> People seeking legal counsel</p>
                   <p><strong>Project Type:</strong> Company Webapp</p>
-                  <p><strong>Role:</strong> Design & Development</p>
+                  <p><strong>Role:</strong> Solo Design & Development</p>
                   <p><strong>Tools:</strong><AnimatedText ref={bytes101TextRef} type="project"> Next.js, Typescript</AnimatedText></p>
 
                 </ProjectCard>
+
                  <ProjectCard 
+                 onMoreClick={() => {
+                  console.log('Airbus button clicked, triggering animation');
+                  airbusTextRef.current?.animate();
+                }}
+                 
+                     title="Airbus Berlin Showroom Interface"
+                  image="/images/corp/airbus.jpg"
+                 //image="/images/JPL3Poster_AB.jpg"
+                  alt="Berlin Showroom Expo piece"
+                  textPosition="bottom"
+                  text={`
+                  <br />
+                  Showcase of Airbus technology explained on interactive touchscreens`}
+                   client={{
+                    name: "SMMD Team  |",
+                    logo: "/images/agencies/SMMD_wide.png",
+                   // website: "https://www.smmd.team"
+                  }}
+                  logoWidth={250}
+                  logoHeight={40}
+                  logoStyle={{
+                    height: '20px',
+                    width: 'auto',   
+                    maxWidth: '100%'
+                  }}
+               
+                  modalContent={{
+                    description: `<p>I had never designed things for big screens. 7680 x 1080. The content had to appear dynamically according to where the user was situated along its width. The UI consisted of a touchable fullscreen main menu which revealed 4 chapters of interactive content.</p>
+                 
+                    <p>The first chapter was a history timeline of all of aviation history and how Airbus fit into it.</p> 
+                
+                    <p>The second chapter was a showcase featuring the corporations humanitarian projects and capacities.</p> 
+                  
+                    <p>The third chapter was an interactive look at the future of the aerospace company and aviation in general.</p>
+                   
+                    <p>The fourth chapter was an interactive showcase of the wide range of aircraft, satellites and spacecraft vehicles they build, interactively outlineing their capabilities using video, images and text.</p> 
+                    
+                    `,
+                    images: [
+                      { src: "/images/airbus_berlin/table2.jpg", alt: "Project Screenshot 1" },
+                      { src: "/images/airbus_berlin/table1.jpg", alt: "Project Screenshot 2" },
+                      { src: "/images/airbus_berlin/table3.jpg", alt: "Project Screenshot 3" },
+                      { src: "/images/airbus_berlin/table4.jpg", alt: "Project Screenshot 4" },
+                      { src: "/images/airbus_berlin/table6.jpg", alt: "Project Screenshot 6" },
+                      { src: "/images/airbus_berlin/table7.jpg", alt: "Project Screenshot 7" },
+                      { src: "/images/airbus_berlin/table8.jpg", alt: "Project Screenshot 8" },
+                      { src: "/images/airbus_berlin/table9.jpg", alt: "Project Screenshot 9" },
+                      { src: "/images/airbus_berlin/table10.jpg", alt: "Project Screenshot 10" }
+                    ]
+                  }}>
+                  
+                  <p><strong>Target Audience:</strong> Visitors at Airbus Group Ottobrunn Showroom</p>
+                  <p><strong>Project Type:</strong><AnimatedText ref={airbusTextRef} type="project"> Touchtable Project</AnimatedText></p>
+                  <p><strong>Role:</strong> Lead Designer, Lead Dev</p>
+                  <p><strong>Active:</strong> 2015 - present</p>
+
+                </ProjectCard>
+
+            {/*       <ProjectCard 
+                 onMoreClick={() => {
+                  console.log('RoadRich More button clicked, triggering animation');
+                  roadrichTextRef.current?.animate();
+                }}
+                  title="RoadRich App"
+                  image="/images/corp/rr4.jpg"
+                  alt="RoadRich App"
+                  link="https://roadrich.vercel.app/"
+                  textPosition="bottom"
+                  text={`<b>Proof of Concept Demo</b>
+                  <br />
+                  <br />
+                  Share locations of cool Sperrmüll you encounter on the streets of Berlin. Maybe you don't want it. Maybe someone else will.`}
+                  client={{
+                    name: "RoadRich |",
+                    logo: "/images/rrlogolongwhite.svg",
+                    //website: "#"
+                  }}
+                  logoWidth={250}
+                  logoHeight={40}
+                  logoStyle={{
+                    height: '20px',
+                    width: 'auto',   
+                    maxWidth: '100%'
+                  }}
+                >
+                  <p><strong>Target Audience:</strong> Sperrmüll Hunters</p>
+                  <p><strong>Project Type:</strong> Neighborhood clean-up App</p>
+                  <p><strong>Role:</strong> Design & Development</p>
+                  <p><strong>Tools:</strong><AnimatedText ref={bytes101TextRef} type="project"> Next.js, Typescript, Tailwind, Supabase, Openstreetmap</AnimatedText></p>
+                  <p><strong>Features:</strong> Photo capture / compression. Geolocation. Supabase. Openstreetmap.</p>
+                  <p><strong>Goal:</strong> Make something fun, easy to use and secure in compliance with GDPR.</p>
+                </ProjectCard>
+            About section End
+              <ProjectCard 
                 onMoreClick={() => {
                     console.log('airbus2 More button clicked, triggering animation');
                     airbus2TextRef.current?.animate();
@@ -137,7 +232,7 @@ export default function ReactContent() {
                   client={{
                     name: "SMMD Team |",
                     logo: "/images/agencies/SMMD_wide.png",
-                   // website: "https://www.smmd.team"
+                    website: "https://www.smmd.team"
                   }}
                   logoWidth={300}
                   logoHeight={50}
@@ -172,43 +267,6 @@ export default function ReactContent() {
                   <p><strong>Role:</strong> Lead Designer, Lead Dev</p>
                   <p><strong>Duration:</strong> 3 months and years of updates</p>
                 </ProjectCard>
-
-            {/*       <ProjectCard 
-                 onMoreClick={() => {
-                  console.log('RoadRich More button clicked, triggering animation');
-                  roadrichTextRef.current?.animate();
-                }}
-                  title="RoadRich App"
-                  image="/images/corp/rr4.jpg"
-                  alt="RoadRich App"
-                  link="https://roadrich.vercel.app/"
-                  textPosition="bottom"
-                  text={`<b>Proof of Concept Demo</b>
-                  <br />
-                  <br />
-                  Share locations of cool Sperrmüll you encounter on the streets of Berlin. Maybe you don't want it. Maybe someone else will.`}
-                  client={{
-                    name: "RoadRich |",
-                    logo: "/images/rrlogolongwhite.svg",
-                    //website: "#"
-                  }}
-                  logoWidth={250}
-                  logoHeight={40}
-                  logoStyle={{
-                    height: '20px',
-                    width: 'auto',   
-                    maxWidth: '100%'
-                  }}
-                >
-                  <p><strong>Target Audience:</strong> Sperrmüll Hunters</p>
-                  <p><strong>Project Type:</strong> Neighborhood clean-up App</p>
-                  <p><strong>Role:</strong> Design & Development</p>
-                  <p><strong>Tools:</strong><AnimatedText ref={bytes101TextRef} type="project"> Next.js, Typescript, Tailwind, Supabase, Openstreetmap</AnimatedText></p>
-                  <p><strong>Features:</strong> Photo capture / compression. Geolocation. Supabase. Openstreetmap.</p>
-                  <p><strong>Goal:</strong> Make something fun, easy to use and secure in compliance with GDPR.</p>
-                </ProjectCard>
-            About section End
-             
 
               <ProjectCard 
                  onMoreClick={() => {
