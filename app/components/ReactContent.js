@@ -33,7 +33,7 @@ export default function ReactContent() {
               <AnimatedText ref={workHeadingRef}>Dev</AnimatedText>
             </h2>
                
-                <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem', color: '#ff7c01'}}>Web work. Design, build, ship.</div>
+                <div style={{height: '0.1rem', marginBottom: '3rem', fontSize: '1.2rem', color: '#ff7c01'}}>Interactive & Web. Design, build, ship.</div>
                <div className={styles.divider3}></div>
               <div className={styles.projectsGrid} role="grid" aria-label="Projects"> {/*  */}
     <ProjectCard 

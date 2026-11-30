@@ -22,6 +22,7 @@ import { usePathname } from 'next/navigation';
 import RailNav from './components/RailNav';
 import LiveStatus from './components/LiveStatus'
 import FullscreenToggle from './components/FullscreenToggle';
+import ScrollHint from './components/ScrollHinter';
 import { registerModalSections } from './components/sectionRegistry';
 //import ProfileCarousel from './components/ProfileCarousel';
    import PlaygroundContent from './components/PlaygroundContent';
@@ -395,6 +396,9 @@ useEffect(() => {
   onSelect={(id) => scrollToSection({ preventDefault() {} }, id)}
 />
 <FullscreenToggle />
+      
+              <ScrollHint  />
+            
 {/*     <LangSwitcher onChange={(code) => {
   // hook your translation layer here
   console.log('lang ->', code);
