@@ -163,6 +163,7 @@ export default function ProjectCard({
             alt={alt}
             width={800}
             height={600}
+             quality={100}  
             className="project-image-responsive"
             style={{
               width: '100%',

@@ -19,12 +19,29 @@ function useIsMobile() {
   return isMobile;
 }
 
+// Add this hook or just use the logic in your component
+function useIsIOS() {
+  const [isIOS, setIsIOS] = useState(false);
+  useEffect(() => {
+    // Check for iPhone, iPad, or iPod. 
+    // Note: iPadOS 13+ reports as "Mac", so we also check for touch support.
+    const check = () => {
+      const userAgent = window.navigator.userAgent.toLowerCase();
+      const isIOSDevice = /iphone|ipad|ipod/.test(userAgent) || 
+                          (userAgent.includes('mac') && 'ontouchend' in document);
+      setIsIOS(isIOSDevice);
+    };
+    check();
+  }, []);
+  return isIOS;
+}
+
 export default function PlaygroundContent() {
   const isMobile = useIsMobile();
   const bytes101TextRef = useRef(null);
   const facilityTextRef = useRef(null);
   const playgroundHeadingRef = useRef(null);
-
+  const isIOS = useIsIOS();
   // Heading animation used to be fired by Home's activeSection effect.
   // Now each modal triggers its own, timed to the slide-up.
   useEffect(() => {
@@ -103,6 +120,27 @@ export default function PlaygroundContent() {
                 </ProjectCard>
 
                  <ProjectCard 
+                  // deform
+                      onMoreClick={() => {
+                        console.log('streetlamp More button clicked, triggering animation');
+                        streetlampTextRef.current?.animate();
+                      }}
+                      title="Streetlamp 2044"
+                      image="/images/JPL3Poster_R3F2.jpg"
+                      alt="Streetlamp 2044"
+                      text="<strong>Experimental</strong>. Featuring custom shaders, audiotracks, 3D models and animations."
+                      link="https://jpl3d2.vercel.app/"
+                      className="PlaygroundProject"
+                    >
+                      <p>R3F Concept Demo</p>
+                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React / R3F3 Fiber / GSAP / Blender</AnimatedText></p>
+                      <p><strong>Role:</strong> Concept / Animation / Dev</p>
+                      <p><strong>Tech:</strong> Fish-eye lens, storm&rain shader, animation matrix, rather heavy effects stack - for desktop GPU's.</p>
+                      <p><strong>Info:</strong> An immersive 3D cinematic pipeline exploring a scifi landscape through motion and interaction.</p>
+                    </ProjectCard>
+
+
+                 <ProjectCard 
                     // deform
                     onMoreClick={() => {
                       console.log('S&B More button clicked, triggering animation');
@@ -121,6 +159,28 @@ export default function PlaygroundContent() {
                     </ProjectCard>
                   </>
                 )}
+
+                      {isIOS && (
+                  <ProjectCard 
+                  // deform
+                      onMoreClick={() => {
+                        console.log('streetlamp More button clicked, triggering animation');
+                        streetlampTextRef.current?.animate();
+                      }}
+                      title="Streetlamp 2044"
+                      image="/images/JPL3Poster_R3F2.jpg"
+                      alt="Streetlamp 2044"
+                      text="<strong>Experimental</strong>. Featuring custom audiotracks, 3D models and animations."
+                      link="https://jpl3d2.vercel.app/"
+                      className="PlaygroundProject"
+                    >
+                      <p>R3F Concept Demo</p>
+                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React / R3F3 Fiber / GSAP / Blender</AnimatedText></p>
+                      <p><strong>Role:</strong> Concept / Animation / Dev</p>
+                      <p><strong>Duration:</strong> 3 weeks</p>
+                      <p><strong>Info:</strong> An immersive 3D experience exploring a scifi landscape through motion and interaction.</p>
+                    </ProjectCard>
+)}
              <ProjectCard 
                  // deform
                   onMoreClick={() => {
@@ -177,26 +237,8 @@ export default function PlaygroundContent() {
                   <p><strong>Role:</strong> R3F concept architect & creator</p>
                 </ProjectCard>
                 {/* 
-                  <ProjectCard 
-                  // deform
-                      onMoreClick={() => {
-                        console.log('streetlamp More button clicked, triggering animation');
-                        streetlampTextRef.current?.animate();
-                      }}
-                      title="Streetlamp 2044"
-                      image="/images/JPL3Poster_R3F.jpg"
-                      alt="Streetlamp 2044"
-                      text="<strong>Experimental</strong>. Featuring custom audiotracks, 3D models and animations."
-                      link="https://jpl3d2.vercel.app/"
-                      className="PlaygroundProject"
-                    >
-                      <p>R3F Concept Demo</p>
-                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React / R3F3 Fiber / GSAP / Blender</AnimatedText></p>
-                      <p><strong>Role:</strong> Concept / Animation / Dev</p>
-                      <p><strong>Duration:</strong> 3 weeks</p>
-                      <p><strong>Info:</strong> An immersive 3D experience exploring a scifi landscape through motion and interaction.</p>
-                    </ProjectCard>
 
+          
                     <ProjectCard 
                     // deform
                       onMoreClick={() => {
