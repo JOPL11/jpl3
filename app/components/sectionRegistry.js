@@ -34,6 +34,7 @@ export const CONTENT_RAILS = {
   playground: { selector: '[class*="projectCard"]' },
   react:      { selector: '[class*="projectCard"]' },
   motion:     { selector: '[class*="projectCard"]' },
-  product: false,
+  product:    false,
+  privacy:    false,
 };
 
