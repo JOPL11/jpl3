@@ -73,7 +73,7 @@ export default function PlaygroundContent() {
                   image="/images/karnak.jpg"
                   alt="Temple of Karnak"
                   link="https://temples-eta.vercel.app"
-                  text="The largest temple on earth, reconstructed to spec in Blender / Three.js / React / R3F and animated with greensock & GLSL for an immersive & interactive guided tour. Private Web App access included. Works offline if installed from Safari, Chrome, Brave & Edge. (Firefox doesn't currently offer PWA linkage.)"
+                  text="The largest temple on earth, reconstructed to spec in Blender / Three.js / React Three Fiber / R3F and animated with greensock & GLSL for an immersive & interactive guided tour. Private Web App access included. Works offline if installed from Safari, Chrome, Brave & Edge. (Firefox doesn't currently offer PWA linkage.)"
                   className="PlaygroundProject"
                 >
                   <p>Concept Demo</p>
@@ -95,7 +95,7 @@ export default function PlaygroundContent() {
                   className="PlaygroundProject"
                 >
                   <p>Concept Demo</p>
-                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React / AI</AnimatedText></p>
+                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React Three Fiber / AI</AnimatedText></p>
                   <p><strong>Role:</strong><br /> Concept / Animation / Development</p>
                 </ProjectCard>
 
@@ -133,7 +133,7 @@ export default function PlaygroundContent() {
                       className="PlaygroundProject"
                     >
                       <p>R3F Concept Demo</p>
-                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React / R3F3 Fiber / GSAP / Blender</AnimatedText></p>
+                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React Three Fiber / GSAP / Blender</AnimatedText></p>
                       <p><strong>Role:</strong> Concept / Animation / Dev</p>
                       <p><strong>Tech:</strong> Fish-eye lens, storm&rain shader, animation matrix, rather heavy effects stack - for desktop GPU's.</p>
                       <p><strong>Info:</strong> An immersive 3D cinematic pipeline exploring a scifi landscape through motion and interaction.</p>
@@ -154,7 +154,7 @@ export default function PlaygroundContent() {
                       className="PlaygroundProject"
                     >
                       <p>Visual Concept Experiment</p>
-                      <p><strong>Tools:</strong><br /><AnimatedText ref={qcTextRef} type="project">Three.js / React / R3F  / GSAP / Router / Next.js / Blender</AnimatedText></p>
+                      <p><strong>Tools:</strong><br /><AnimatedText ref={qcTextRef} type="project">Three.js / React Three Fiber / GSAP / Router / Next.js / Blender</AnimatedText></p>
                       <p><strong>Role:</strong><br /> Concept / Animation / Dev</p>
                     </ProjectCard>
                   </>
@@ -175,7 +175,7 @@ export default function PlaygroundContent() {
                       className="PlaygroundProject"
                     >
                       <p>R3F Concept Demo</p>
-                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React / R3F3 Fiber / GSAP / Blender</AnimatedText></p>
+                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React Three Fiber / GSAP / Blender</AnimatedText></p>
                       <p><strong>Role:</strong> Concept / Animation / Dev</p>
                       <p><strong>Duration:</strong> 3 weeks</p>
                       <p><strong>Info:</strong> An immersive 3D experience exploring a scifi landscape through motion and interaction.</p>
@@ -213,7 +213,7 @@ export default function PlaygroundContent() {
                   className="PlaygroundProject"
                 >
                   <p>Concept Demo</p>
-                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React / AI</AnimatedText></p>
+                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React Three Fiber / AI</AnimatedText></p>
                   <p><strong>Role:</strong><br /> Concept / Animation / Development</p>
                 </ProjectCard>
                {/* 
@@ -273,7 +273,7 @@ export default function PlaygroundContent() {
                   className="PlaygroundProject"
                 >
                   <p>Concept Demo</p>
-                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React</AnimatedText></p>
+                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React Three Fiber </AnimatedText></p>
                   <p><strong>Role:</strong><br /> Concept / Model / Development</p>
                 </ProjectCard>
           
@@ -303,7 +303,7 @@ export default function PlaygroundContent() {
                   }}   
                 >
                   <p>Expo installation-piece unfinished prototype</p>
-                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> Three.js, React, GLSL (Shader), Next.js, GSAP </AnimatedText></p>
+                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> Three.js, React Three Fiber , GLSL (Shader), Next.js, GSAP </AnimatedText></p>
                   <p><strong>Role:</strong><br /> Code / Cloud visuals</p>
                 </ProjectCard>
                   </div>
