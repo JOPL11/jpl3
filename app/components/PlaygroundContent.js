@@ -139,49 +139,7 @@ export default function PlaygroundContent() {
                       <p><strong>Info:</strong> An immersive 3D cinematic pipeline exploring a scifi landscape through motion and interaction.</p>
                     </ProjectCard>
 
-
-                 <ProjectCard 
-                    // deform
-                    onMoreClick={() => {
-                      console.log('S&B More button clicked, triggering animation');
-                      qcTextRef.current?.animate();
-                    }}
-                      title="Schrödinger & Bohr Quantum Pocketwatches "
-                      image="/images/JPL3Poster_QC.jpg"
-                      alt="Quantum Pocketwatch Company"
-                      link="https://quantum-pocketwatch.vercel.app/"
-                      text="<strong>Experimental / Desktop Only</strong>. Featuring custom 3D models and interactions." 
-                      className="PlaygroundProject"
-                    >
-                      <p>Visual Concept Experiment</p>
-                      <p><strong>Tools:</strong><br /><AnimatedText ref={qcTextRef} type="project">Three.js / React Three Fiber / GSAP / Router / Next.js / Blender</AnimatedText></p>
-                      <p><strong>Role:</strong><br /> Concept / Animation / Dev</p>
-                    </ProjectCard>
-                  </>
-                )}
-
-                      {isIOS && (
-                  <ProjectCard 
-                  // deform
-                      onMoreClick={() => {
-                        console.log('streetlamp More button clicked, triggering animation');
-                        streetlampTextRef.current?.animate();
-                      }}
-                      title="Streetlamp 2044"
-                      image="/images/JPL3Poster_R3F2.jpg"
-                      alt="Streetlamp 2044"
-                      text="<strong>Experimental</strong>. Featuring custom audiotracks, 3D models and animations."
-                      link="https://jpl3d2.vercel.app/"
-                      className="PlaygroundProject"
-                    >
-                      <p>R3F Concept Demo</p>
-                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React Three Fiber / GSAP / Blender</AnimatedText></p>
-                      <p><strong>Role:</strong> Concept / Animation / Dev</p>
-                      <p><strong>Duration:</strong> 3 weeks</p>
-                      <p><strong>Info:</strong> An immersive 3D experience exploring a scifi landscape through motion and interaction.</p>
-                    </ProjectCard>
-)}
-             <ProjectCard 
+                <ProjectCard 
                  // deform
                   onMoreClick={() => {
                     console.log('Bytes101 More button clicked, triggering animation');
@@ -216,6 +174,50 @@ export default function PlaygroundContent() {
                   <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React Three Fiber / AI</AnimatedText></p>
                   <p><strong>Role:</strong><br /> Concept / Animation / Development</p>
                 </ProjectCard>
+
+
+                 <ProjectCard 
+                    // deform
+                    onMoreClick={() => {
+                      console.log('S&B More button clicked, triggering animation');
+                      qcTextRef.current?.animate();
+                    }}
+                      title="Schrödinger & Bohr Quantum Pocketwatches "
+                      image="/images/JPL3Poster_QC.jpg"
+                      alt="Quantum Pocketwatch Company"
+                      link="https://quantum-pocketwatch.vercel.app/"
+                      text="<strong>Experimental / Desktop Only</strong>. Featuring custom 3D models and interactions." 
+                      className="PlaygroundProject"
+                    >
+                      <p>Visual Concept Experiment</p>
+                      <p><strong>Tools:</strong><br /><AnimatedText ref={qcTextRef} type="project">Three.js / React Three Fiber / GSAP / Router / Next.js / Blender</AnimatedText></p>
+                      <p><strong>Role:</strong><br /> Concept / Animation / Dev</p>
+                    </ProjectCard>
+                  </>
+                )}
+
+                      {!isIOS && (
+                  <ProjectCard 
+                  // deform
+                      onMoreClick={() => {
+                        console.log('streetlamp More button clicked, triggering animation');
+                        streetlampTextRef.current?.animate();
+                      }}
+                      title="Streetlamp 2044"
+                      image="/images/JPL3Poster_R3F2.jpg"
+                      alt="Streetlamp 2044"
+                      text="<strong>Experimental</strong>. Featuring custom audiotracks, 3D models and animations."
+                      link="https://jpl3d2.vercel.app/"
+                      className="PlaygroundProject"
+                    >
+                      <p>R3F Concept Demo</p>
+                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React Three Fiber / GSAP / Blender</AnimatedText></p>
+                      <p><strong>Role:</strong> Concept / Animation / Dev</p>
+                      <p><strong>Duration:</strong> 3 weeks</p>
+                      <p><strong>Info:</strong> An immersive 3D experience exploring a scifi landscape through motion and interaction.</p>
+                    </ProjectCard>
+)}
+            
                {/* 
 
               

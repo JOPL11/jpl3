@@ -250,7 +250,7 @@ useEffect(() => setMounted(true), []);
   // Map section IDs to their refs
   const sectionRefs = useMemo(() => ({
     'about': aboutHeadingRef,
-    'overview': overviewHeadingRef,
+    'work': overviewHeadingRef,
     'react': workHeadingRef,
     'services': servicesHeadingRef,
     'product': productHeadingRef,
@@ -478,7 +478,7 @@ useEffect(() => {
           aria-hidden={!isMenuOpen}
         >
           <ul className={styles.mobileMenuList}>
-         {['Overview', 'About',  'Services', 'React', 'Playground', 'Product', 'Motion', 'Contact'].map((item) => (
+         {['Work', 'About',  'Services', 'React', 'Playground', 'Product', 'Motion', 'Contact'].map((item) => (
               <li key={item} className={styles.mobileMenuItem}>
                 <a 
                   href={`#${item.toLowerCase()}`} 
@@ -536,11 +536,11 @@ useEffect(() => {
           {/* */}
                 <nav className={styles.navLinks} aria-label="Main navigation">
                                    <a 
-                  href="#overview" 
-                  className={`${styles.navLink} ${activeSection === 'overview' ? styles.active : ''}`}
-                  onClick={(e) => scrollToSection(e, 'overview')}
+                  href="#work" 
+                  className={`${styles.navLink} ${activeSection === 'work' ? styles.active : ''}`}
+                  onClick={(e) => scrollToSection(e, 'work')}
                 >
-                  Overview
+                  Work
                 </a>
                 <a 
                   href="#about" 
@@ -671,10 +671,10 @@ useEffect(() => {
              {/*About Section Detector Here*/} 
 
               
-           <div data-section="overview"></div>
-            <section id="overview" className={`${styles.content} ${styles.scrollTarget} `} aria-labelledby="overview">
+           <div data-section="work"></div>
+            <section id="work" className={`${styles.content} ${styles.scrollTarget} `} aria-labelledby="work">
                 <SectionTracker onSectionChange={setActiveSection} />
-                <h2 style={{paddingTop: "118px"}}><AnimatedText ref={overviewHeadingRef}>Overview</AnimatedText></h2>
+                <h2 style={{paddingTop: "118px"}}><AnimatedText ref={overviewHeadingRef}>Work</AnimatedText></h2>
                 <div style={{paddingBottom:"2rem"}}>
                   <div className={styles.divider3}></div>
                   <div style={{height: "33px"}}></div>

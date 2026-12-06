@@ -3,7 +3,7 @@
 
 // Order here = order on the rail.
 export const SECTIONS = [
-  { id: 'overview',   label: 'Overview' },
+  { id: 'work',       label: 'Work' },
   { id: 'about',      label: 'About' },
   { id: 'services',   label: 'Services' },
   { id: 'contact',    label: 'Contact' },
