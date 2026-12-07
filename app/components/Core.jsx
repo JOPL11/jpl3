@@ -66,7 +66,6 @@ const DEFAULT_GROUPS = [
       'SQL / Supabase Experience',
       'Unity, C#, DOTween',
       'GLSL, HLSL experience',
-      'SEO, Analytics',
     ],
   },
 ];
