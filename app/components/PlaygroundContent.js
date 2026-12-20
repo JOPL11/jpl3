@@ -99,6 +99,25 @@ export default function PlaygroundContent() {
                   <p><strong>Role:</strong><br /> Concept / Animation / Development</p>
                 </ProjectCard>
 
+                <ProjectCard 
+                // deform
+                  onMoreClick={() => {
+                    console.log('AI Ching More button clicked, triggering animation');
+                    bytes101TextRef.current?.animate();
+                  }}
+                  title="A.I. Ching"
+                  image="/images/ching.jpg"
+                  alt="AI-Ching"
+                  link="https://ai-ching.vercel.app"
+                  text="Type in a question. Random numbers piped in from photon beam splitters at the University of Australia cast one of 64 I Ching hexagrams; AI interprets the meaning of the hexagram through the lens of your question. Spatial AI Interface"
+                  className="PlaygroundProject"
+                >
+                  <p>Concept Demo</p>
+                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React Three Fiber / AI</AnimatedText></p>
+                  <p><strong>Role:</strong><br /> Concept / Animation / Development</p>
+                </ProjectCard>
+
+
           {!isMobile && (
                 <>
               <ProjectCard 
@@ -119,25 +138,7 @@ export default function PlaygroundContent() {
                   <p><strong>Role:</strong><br /> Concept / Development / Models</p>
                 </ProjectCard>
 
-                 <ProjectCard 
-                  // deform
-                      onMoreClick={() => {
-                        console.log('streetlamp More button clicked, triggering animation');
-                        streetlampTextRef.current?.animate();
-                      }}
-                      title="Streetlamp 2044"
-                      image="/images/JPL3Poster_R3F2.jpg"
-                      alt="Streetlamp 2044"
-                      text="<strong>Experimental</strong>. Featuring custom shaders, audiotracks, 3D models and animations."
-                      link="https://jpl3d2.vercel.app/"
-                      className="PlaygroundProject"
-                    >
-                      <p>R3F Concept Demo</p>
-                      <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React Three Fiber / GSAP / Blender</AnimatedText></p>
-                      <p><strong>Role:</strong> Concept / Animation / Dev</p>
-                      <p><strong>Tech:</strong> Fish-eye lens, storm&rain shader, animation matrix, rather heavy effects stack - for desktop GPU's.</p>
-                      <p><strong>Info:</strong> An immersive 3D cinematic pipeline exploring a scifi landscape through motion and interaction.</p>
-                    </ProjectCard>
+
 
                 <ProjectCard 
                  // deform
@@ -156,25 +157,6 @@ export default function PlaygroundContent() {
                   <p><strong>Project Type:</strong><AnimatedText ref={bytes101TextRef} type="project"> Three.js / React Three Fiber</AnimatedText></p>
                   <p><strong>Role:</strong> Concept / Animation / Dev</p>
                 </ProjectCard>
-
-                      <ProjectCard 
-                // deform
-                  onMoreClick={() => {
-                    console.log('AI Ching More button clicked, triggering animation');
-                    bytes101TextRef.current?.animate();
-                  }}
-                  title="A.I. Ching"
-                  image="/images/ching.jpg"
-                  alt="AI-Ching"
-                  link="https://ai-ching.vercel.app"
-                  text="Type in a question. Random numbers piped in from photon beam splitters at the University of Australia cast one of 64 I Ching hexagrams; AI interprets the meaning of the hexagram through the lens of your question. Spatial AI Interface"
-                  className="PlaygroundProject"
-                >
-                  <p>Concept Demo</p>
-                  <p><strong>Project Type:</strong><br /><AnimatedText ref={bytes101TextRef} type="project"> React Three Fiber / AI</AnimatedText></p>
-                  <p><strong>Role:</strong><br /> Concept / Animation / Development</p>
-                </ProjectCard>
-
 
                  <ProjectCard 
                     // deform
@@ -196,8 +178,10 @@ export default function PlaygroundContent() {
                   </>
                 )}
 
-                      {!isIOS && (
-                  <ProjectCard 
+                     
+            
+            
+                 <ProjectCard 
                   // deform
                       onMoreClick={() => {
                         console.log('streetlamp More button clicked, triggering animation');
@@ -206,21 +190,17 @@ export default function PlaygroundContent() {
                       title="Streetlamp 2044"
                       image="/images/JPL3Poster_R3F2.jpg"
                       alt="Streetlamp 2044"
-                      text="<strong>Experimental</strong>. Featuring custom audiotracks, 3D models and animations."
+                      text="<strong>Experimental</strong>. Featuring custom shaders, audiotracks, 3D models and animations."
                       link="https://jpl3d2.vercel.app/"
                       className="PlaygroundProject"
                     >
                       <p>R3F Concept Demo</p>
                       <p><strong>Tools:</strong><AnimatedText ref={streetlampTextRef} type="project">Three.js / React Three Fiber / GSAP / Blender</AnimatedText></p>
                       <p><strong>Role:</strong> Concept / Animation / Dev</p>
-                      <p><strong>Duration:</strong> 3 weeks</p>
-                      <p><strong>Info:</strong> An immersive 3D experience exploring a scifi landscape through motion and interaction.</p>
+                      <p><strong>Tech:</strong> Fish-eye lens, storm&rain shader, animation matrix, rather heavy effects stack - for desktop GPU's.</p>
+                      <p><strong>Info:</strong> An immersive 3D cinematic pipeline exploring a scifi landscape through motion and interaction.</p>
                     </ProjectCard>
-)}
-            
-               {/* 
-
-              
+                 {/* 
                 <ProjectCard 
                 // deform
                   onMoreClick={() => {

@@ -7,6 +7,8 @@
 * {
   -webkit-text-size-adjust: none !important;
   text-size-adjust: none !important;
+    -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* Hide outer scrollbar while a modal is open */
@@ -23,12 +25,16 @@ body.modal-open::-webkit-scrollbar {
   width: 0;
   height: 0;
   scrollbar-color: transparent transparent;
+    -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0f172a;
     --foreground: #ffffff;
+      -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   }
 }
 
@@ -37,6 +43,8 @@ body.modal-open::-webkit-scrollbar {
   html, body {
     background: #0f172a !important;
     background-color: #0f172a !important;
+      -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   }
 
   * {
@@ -46,6 +54,8 @@ body.modal-open::-webkit-scrollbar {
   .container {
     background: #0f172a !important;
     background-color: #0f172a !important;
+      -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   }
 }
 
@@ -53,6 +63,8 @@ body.modal-open::-webkit-scrollbar {
 @supports (mix-blend-mode: overlay) {
   html {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+      -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   }
 }
 
@@ -73,6 +85,8 @@ body {
   letter-spacing: 0.01em; 
    scrollbar-width: none;        /* Firefox */
   -ms-overflow-style: none;     /* old Edge / IE */
+    -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 html::-webkit-scrollbar,
@@ -117,6 +131,8 @@ body {
   line-height: 1.5;
   background: var(--background);
   overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 * {
